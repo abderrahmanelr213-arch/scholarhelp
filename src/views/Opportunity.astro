@@ -257,4 +257,28 @@ const shares = [
     .side { position: static; }
     .facts-box { display: none; }
   }
+  /* Phones: larger small print, 44px share buttons, a full-width Apply button. */
+  @media (max-width: 600px) {
+    .crumbs { font-size: 1rem; color: var(--ink); }
+    .crumbs a { color: var(--ink); }
+    h1 { font-size: 1.7rem; }
+    .byline { font-size: 1rem; color: var(--ink); }
+    .banner { aspect-ratio: auto; min-height: 220px; padding: 18px 16px 56px; gap: 4px; }
+    .banner-flag { width: 96px; }
+    .banner-logo { max-height: 72px; }
+    .banner-title { font-size: 1.1rem; }
+    .banner-deadline { font-size: 1.02rem; }
+    .share-row { gap: 8px; }
+    .sh { height: 44px; min-width: 48px; font-size: .98rem; }
+    .save-inline { width: 44px; height: 44px; }
+    .note { font-size: 1rem; color: var(--ink); }
+    .overview { padding: 16px 16px; margin-top: 24px; }
+    .overview ul { padding-inline-start: 18px; }
+    .overview .official { display: inline-block; padding-block: 4px; }
+    .apply-big { width: 100%; justify-content: center; min-height: 54px; font-size: 1.12rem; }
+    .apply-note { font-size: 1rem; }
+    .latest h2 { font-size: 1.05rem; }
+    .latest ul { gap: 4px; }
+    .latest a { font-size: 1rem; padding-block: 8px; grid-template-columns: 44px 1fr; }
+  }
 </style>

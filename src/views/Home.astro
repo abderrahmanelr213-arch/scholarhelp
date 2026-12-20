@@ -149,7 +149,7 @@ const icons: Record<string, string> = {
     .hero h1 { font-size: 1.65rem; max-width: none; }
     .hero .lead { font-size: 1rem; }
     .home-first { padding-top: 18px; }
-    .home-first .section-head { margin-bottom: 10px; }
+    .home-first .section-head, .home-latest .section-head { margin-bottom: 6px; }
     .home-first .section-head h2, .home-latest .section-head h2 { font-size: 1.25rem; }
     .home-latest { padding-top: 18px; }
   }
@@ -169,12 +169,13 @@ const icons: Record<string, string> = {
   @media (prefers-reduced-motion: reduce) { .cat, .cat:hover { transform: none; } }
   /* Phones: categories become one swipeable row so the opportunities appear quickly. */
   @media (max-width: 760px) {
-    .cats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-inline: -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+    .cats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-inline: -14px; padding: 2px 14px 8px; scroll-padding-inline: 14px; scrollbar-width: none; }
     .cats::-webkit-scrollbar { display: none; }
     .cat { flex: 0 0 auto; width: 236px; scroll-snap-align: start; padding: 10px 12px; gap: 10px; }
     .cat-ico { width: 40px; height: 40px; }
     .cat-ico svg { width: 20px; height: 20px; }
-    .cat-name { font-size: .95rem; }
+    .cat-name { font-size: 1rem; }
+    .cat-count { font-size: .95rem; color: var(--ink); }
     .cat-go { display: none; }
   }
 

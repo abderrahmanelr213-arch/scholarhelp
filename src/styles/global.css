@@ -170,3 +170,42 @@ html[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
 .topic { justify-self: start; font-size: .75rem; font-weight: 800; color: var(--brand); background: var(--brand-soft); padding: 3px 10px; border-radius: 999px; }
 .read { font-size: .85rem; color: var(--muted); font-weight: 600; }
 .thumb { text-decoration: none; }
+
+/* ---------------------------------------------------------------
+   Phones (most visitors). Bigger, darker small text and finger-sized
+   tap targets (44px+), cards that show their details sooner.
+   --------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .container { padding-inline: 14px; }
+  .cards { gap: 16px; }
+  /* Card picture: shorter, so the badges, deadline and Apply button show sooner. */
+  .thumb.promo { min-height: 168px; padding: 16px 40px 44px; gap: 6px; }
+  .card .promo-title { font-size: 1.42rem; }
+  .promo-lm { width: 92px; }
+  .promo-site { font-size: .95rem; }
+  .card-body { padding: 14px 16px 16px; gap: 10px; }
+  .badge { font-size: .875rem; padding: 4px 11px; }
+  .left, .closing { font-size: .875rem; padding: 3px 9px; }
+  .new-badge { font-size: .8rem; }
+  .card-meta, .card-deadline { font-size: 1rem; color: var(--ink); }
+  .mini-flag { width: 24px; height: 18px; }
+  .apply-now { min-height: 50px; font-size: 1.05rem; }
+  .save { width: 44px; height: 44px; }
+  /* Section heads: "View all" gets a real tap area. */
+  .section { padding-block: 32px 4px; }
+  .section-head { align-items: center; }
+  .section-head a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; margin-inline-end: -6px; font-size: 1.02rem; }
+  .crumbs { font-size: 1rem; color: var(--ink); }
+  .crumbs a { display: inline-block; padding-block: 8px; color: var(--ink); }
+  .result-count { font-size: 1rem; color: var(--ink); font-weight: 600; }
+  .muted { font-size: 1rem; color: var(--muted); }
+  .read { font-size: .95rem; }
+  .topic { font-size: .85rem; padding: 4px 11px; }
+  .guide-card { padding: 18px; }
+  .page-head { padding-block: 8px 18px; }
+  .page-head h1 { font-size: 1.75rem; }
+  .page-head p { font-size: 1.02rem; color: var(--ink); }
+  .btn { min-height: 46px; }
+  .prose { font-size: 1.06rem; }
+  .prose a { padding-block: 2px; }
+}

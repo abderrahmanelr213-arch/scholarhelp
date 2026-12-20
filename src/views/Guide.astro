@@ -64,4 +64,10 @@ const jsonLd = [
   .note { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: .92rem; }
   .prose { width: 100%; font-size: 1.04rem; }
   .cta { margin-top: 12px; }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.7rem; }
+    .summary { font-size: 1.06rem; color: var(--ink); }
+    .meta, .note { font-size: 1rem; color: var(--ink); }
+    .cta { width: 100%; min-height: 52px; }
+  }
 </style>
