@@ -347,5 +347,19 @@ const { lang } = Astro.props;
     .reg-card { max-width: none; border-radius: 20px 20px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); animation-name: reg-up; }
     @keyframes reg-up { from { transform: translateY(100%); } }
   }
+  @media (max-width: 600px) {
+    .reg-card { gap: 9px; padding-inline: 18px; }
+    .reg-close { width: 44px; height: 44px; top: 8px; }
+    .reg-ico { width: 54px; height: 54px; }
+    .reg-title { font-size: 1.35rem; }
+    .reg input { min-height: 48px; }
+    .reg-cc { min-height: 48px; }
+    .reg-cc-list :global(li) { min-height: 44px; font-size: 1rem; }
+    .reg-submit, .reg-tg { min-height: 50px; }
+    .reg-switch { padding: 8px; font-size: 1rem; }
+    .reg-later { padding: 10px 12px; font-size: 1rem; color: var(--ink); }
+    .reg-privacy { font-size: .9rem; color: var(--ink); }
+    .reg-privacy a { display: inline-block; padding-block: 4px; }
+  }
   @media (prefers-reduced-motion: reduce) { .reg-card, .reg-shade { animation: none; } }
 </style>

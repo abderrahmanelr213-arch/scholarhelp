@@ -258,6 +258,11 @@ const id = (n: string) => `${n}-${lang}`;
     const setOpen = (open: boolean) => { panel.classList.toggle("open", open); toggle.setAttribute("aria-expanded", String(open)); document.body.classList.toggle("no-scroll", open); };
     toggle.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
     showBtn.addEventListener("click", () => setOpen(false));
+    // Tapping the dark area outside the filter sheet closes it.
+    document.addEventListener("click", (e) => {
+      if (panel.classList.contains("open") && !panel.contains(e.target as Node) && !toggle.contains(e.target as Node)) setOpen(false);
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && panel.classList.contains("open")) setOpen(false); });
     apply();
   });
 </script>
@@ -300,4 +305,26 @@ const id = (n: string) => `${n}-${lang}`;
     .show-results { display: inline-flex !important; }
   }
   :global(body.no-scroll) { overflow: hidden; }
+  /* Phones: search on its own row, then Sort and Filters side by side; the filter sheet has
+     big rows, a dark backdrop, and its "Show results" button stays visible at the bottom. */
+  @media (max-width: 600px) {
+    .browser-top { gap: 8px; margin-bottom: 14px; }
+    .search-wrap { flex: 1 1 100%; }
+    .search-wrap input { padding: 12px 0; font-size: 1rem; }
+    .sort { flex: 1 1 0; min-width: 0; font-size: 1rem; color: var(--ink); }
+    .sort span { flex: none; }
+    .sort select { flex: 1; min-width: 0; min-height: 46px; font-size: 1rem; }
+    .filter-toggle { flex: none; min-height: 46px; font-size: 1rem; }
+    .active-count { font-size: .85rem; }
+    .suggest :global(a) { min-height: 48px; }
+    .filters-panel { padding: 16px 16px 0; gap: 14px; max-height: 88dvh; }
+    .filters-panel.open { box-shadow: 0 0 0 100vmax rgb(6 24 44 / .5); }
+    legend { font-size: 1.05rem; }
+    fieldset { gap: 0; }
+    .check { min-height: 44px; font-size: 1.02rem; gap: 12px; }
+    .check input { width: 22px; height: 22px; }
+    .filters-panel select { min-height: 48px; font-size: 1rem; }
+    .panel-actions { position: sticky; bottom: 0; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+    .panel-actions .btn { min-height: 48px; font-size: 1rem; }
+  }
 </style>
